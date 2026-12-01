@@ -1,0 +1,8 @@
+-- union & unionall
+select doctor_id from hospital.doctors 
+union all
+select doctor_id from hospital.patients;
+
+select doctor_id from hospital.doctors 
+union all
+select doctor_id from hospital.patients;
