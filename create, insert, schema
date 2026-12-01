@@ -1,0 +1,11 @@
+create table student.student_details(
+	student_id int,
+	name varchar(50),
+	age int,
+	email varchar(100),
+	city varchar(50)
+);
+insert into student.student_details values
+(1,'Aakruti',22,'aa@gmail.com','Pune'),
+(2,'Isha',23,'isha@gmail.com','Mumbai'),
+(3,'Arya',24,'arya@gmail')
