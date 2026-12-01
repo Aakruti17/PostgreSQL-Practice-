@@ -1,0 +1,15 @@
+-- view
+select * from hospital.patients;
+
+create view disp_pat as
+select patient_name, age
+from hospital.patients
+where age>30;
+
+select * from disp_pat;
+
+update hospital.patients
+set age = 70
+where patient_id = 104;
+
+select * from disp_pat;
