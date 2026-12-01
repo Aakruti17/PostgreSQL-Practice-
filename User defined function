@@ -1,0 +1,11 @@
+-- function
+create function add_no(a int, b int)
+returns int
+language plpgsql
+as $$
+begin
+	return a+b;
+end;
+$$;
+
+select add_no(10,20);
