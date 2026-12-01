@@ -1,0 +1,19 @@
+-- stored procedure
+create table students(
+	id int generated always as identity,
+	name varchar(50),
+	age int
+);
+create procedure add_stud(s_name varchar(50),s_age int)
+language plpgsql
+as $$
+begin
+	insert into students(name,age) values(s_name,s_age);
+end;
+$$;
+
+call add_stud('Aakruti',22);
+call add_stud('Isha',24);
+call add_stud('Rahul',23);
+
+select * from students;
