@@ -1,0 +1,34 @@
+create schema hospital;
+create table hospital.doctors(
+	doctor_id int primary key,
+	doctor_name varchar(50) not null,
+	email varchar(100) unique,
+	specialization varchar(50) not null,
+	experience int check(experience>=0)
+);
+
+create table hospital.patients(
+	patient_id int primary key,
+	patient_name varchar(50) not null,
+	contact varchar(10) unique,
+	age int check(age>0),
+	doctor_id int
+	references doctors(doctor_id)
+);
+
+INSERT INTO hospital.doctors (doctor_id, doctor_name, email, specialization, experience) 
+VALUES
+    (1, 'Dr. Ananya Sharma', 'ananya.sharma@hospital.com', 'Cardiology', 12),
+    (2, 'Dr. Rajesh Kulkarni', 'rajesh.kulkarni@hospital.com', 'Orthopedics', 8),
+    (3, 'Dr. Priya Deshmukh', 'priya.deshmukh@hospital.com', 'Dermatology', 5),
+    (4, 'Dr. Vikram Joshi', 'vikram.joshi@hospital.com', 'Pediatrics', 15),
+    (5, 'Dr. Sneha Patil', 'sneha.patil@hospital.com', 'Neurology', 0);
+
+INSERT INTO hospital.patients (patient_id, patient_name, contact, age, doctor_id) 
+VALUES
+    (101, 'Aarav Mehta', '9823012345', 34, 1),
+    (102, 'Kavita Nair', '9823054321', 45, 2),
+    (103, 'Rohan Verma', '9823098765', 28, 3),
+    (104, 'Diya Kapoor', '9823011223', 6, 4),
+    (105, 'Siddharth Malhotra', '9823044556', 52, 1),
+    (106, 'Neha Gupta', '9823077889', 29, NULL); 
