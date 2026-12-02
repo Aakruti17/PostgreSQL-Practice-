@@ -1,0 +1,56 @@
+CREATE TABLE employees_new (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(100),
+    salary NUMERIC(10,2)
+);
+
+INSERT INTO employees_new (name, department, salary)
+VALUES
+('Amit', 'IT', 40000),
+('Priya', 'HR', 35000),
+('Rahul', 'Finance', 45000);
+
+-- create role
+create role admin_role;
+create role manager_role;
+create role employee_role;
+
+--create user with passwords
+create user admin_user with password 'admin123';
+create user manager_user with password 'manager123';
+create user employee_user with password 'employee123';
+
+-- assign roles to users
+grant admin_role to admin_user;
+grant manager_role to manager_user;
+grant employee_role to employee_user;
+
+-- grant database permission
+grant connect on database college_db
+to admin_role, manager_role, employee_role;
+
+grant all privileges on table employees_new to admin_role;
+grant select, update on table employees_new to manager_role;
+grant select on table employees_new to employee_role;
+
+grant usage, select 
+on sequence employees_id_seq
+to admin_role, manager_role;
+
+SELECT * FROM employees_new;
+
+INSERT INTO employees_new (name, department, salary)
+VALUES ('Sneha', 'IT', 50000);
+
+DELETE FROM employees_new WHERE id = 1;
+
+SELECT * FROM employees_new;
+
+UPDATE employees_new
+SET salary = 60000
+WHERE id = 2;
+
+DELETE FROM employees_new WHERE id = 1;
+
+SELECT * FROM pg_roles;
