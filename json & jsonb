@@ -1,0 +1,74 @@
+-- json & jsonb
+create table student.student_json(
+	id serial primary key,
+	name varchar(50),
+	students_details json
+);
+insert into student.student_json(name,students_details)
+values
+('Aakruti',
+'{
+	"age":22,
+	"city":"Pune",
+	"skills":["js","expressjs","sql"]
+}'
+);
+insert into student.student_json(name,students_details)
+values
+('Priya',
+'{
+	"age":21,
+	"city":"Mumbai",
+	"skills":["java","python","sql"]
+}'
+);
+
+select * from student.student_json;
+
+-- with json quotation
+select name,students_details->'city' as city
+from student.student_json;
+
+-- without json quotation
+select name, students_details->>'city' as city
+from student.student_json;
+
+select name,
+students_details->'skills'->>0 as first_skill
+from student.student_json;
+
+-------------------------------------------------
+create table student.student_jsonb(
+	id serial primary key,
+	name varchar(50),
+	students_details jsonb
+);
+insert into student.student_jsonb(name,students_details)
+values
+('Aakruti',
+'{
+	"age":22,
+	"city":"Pune",
+	"skills":["js","expressjs","sql"]
+}'
+);
+insert into student.student_jsonb(name,students_details)
+values
+('Priya',
+'{
+	"age":21,
+	"city":"Mumbai",
+	"skills":["java","python","sql"]
+}'
+);
+select * from student.student_jsonb;
+
+select students_details->'city' 
+from student.student_jsonb;
+
+select students_details->>'city' 
+from student.student_jsonb;
+
+-- searching using @>
+select * from student.student_jsonb 
+where students_details @> '{"skills":["python"]}';
